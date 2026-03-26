@@ -1,0 +1,35 @@
+<?php
+require_once 'database.php';
+
+$data = json_decode(file_get_contents('php://input'), true);
+
+// Validate
+if (empty($data['name']) || empty($data['email']) || empty($data['phone']) || empty($data['password'])) {
+    http_response_code(400);
+    echo json_encode(['error' => 'All fields required']);
+    exit;
+}
+
+$db = DB::connect();
+
+// Check if email exists
+$stmt = $db->prepare("SELECT id FROM users WHERE email = ?");
+$stmt->execute([$data['email']]);
+if ($stmt->rowCount() > 0) {
+    http_response_code(409);
+    echo json_encode(['error' => 'Email already exists']);
+    exit;
+}
+
+// Insert user
+$hashed = password_hash($data['password'], PASSWORD_DEFAULT);
+$stmt = $db->prepare("INSERT INTO users (name, email, phone, password, role) VALUES (?, ?, ?, ?, 'user')");
+$stmt->execute([$data['name'], $data['email'], $data['phone'], $hashed]);
+
+$userId = $db->lastInsertId();
+echo json_encode([
+    'success' => true,
+    'user_id' => $userId,
+    'message' => 'Registration successful'
+]);
+?>

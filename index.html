@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadAssist - Roadside Assistance Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-blue: #3b82f6;
+            --dark-blue: #1e40af;
+            --accent-red: #dc2626;
+            --accent-green: #16a34a;
+            --accent-orange: #f97316;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #475569;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-gray);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--accent-orange);
+        }
+        
+        .logo span {
+            color: var(--primary-blue);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        nav a.active {
+            color: var(--primary-blue);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+        
+        .btn-auth {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .btn-login:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-signup {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-signup:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.9), rgba(30, 64, 175, 0.8)), url('https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ea580c;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--medium-gray);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Panels */
+        .panels {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .panel {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .panel-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .panel-header i {
+            font-size: 1.8rem;
+        }
+        
+        .panel-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .panel-body {
+            padding: 2.5rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-check input {
+            margin-top: 0.3rem;
+        }
+        
+        .form-check label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .form-check a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .form-check a:hover {
+            text-decoration: underline;
+        }
+        
+        .form-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .form-switch a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Issue Options */
+        .issue-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .issue-option {
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--radius);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .issue-option:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .issue-option.selected {
+            border-color: var(--primary-blue);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .issue-option i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .issue-option h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Location Display */
+        .location-display {
+            background-color: rgba(37, 99, 235, 0.05);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .location-display i {
+            font-size: 2.5rem;
+            color: var(--accent-red);
+        }
+        
+        .location-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .status-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .status-message i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-info {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-blue);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+        
+        .status-success {
+            background-color: rgba(22, 163, 74, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(22, 163, 74, 0.2);
+        }
+        
+        /* Service Providers */
+        .providers-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .provider-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .provider-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .provider-header i {
+            font-size: 1.5rem;
+        }
+        
+        .provider-body {
+            padding: 1.5rem;
+        }
+        
+        .provider-rating {
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .provider-distance {
+            display: inline-block;
+            background-color: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .step {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .step i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-section i {
+            margin-right: 0.5rem;
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .auth-buttons {
+                margin-left: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .auth-buttons {
+                margin-left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .panel-body {
+                padding: 1.5rem;
+            }
+            
+            .issue-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 20px;
+            }
+            
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 1rem;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav a {
+                display: block;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid var(--medium-gray);
+            }
+            
+            nav a:last-child {
+                border-bottom: none;
+            }
+            
+            nav a.active::after {
+                display: none;
+            }
+            
+            .user-profile {
+                flex-direction: column;
+                text-align: center;
+                margin-left: 0;
+                padding: 1rem 0;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .panel-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+                padding: 1.2rem;
+            }
+            
+            .issue-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-display {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-car-battery"></i>
+                    <span>RoadAssist</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#" class="active" data-section="request-help">Request Help</a></li>
+                        <li><a href="#" data-section="register-provider">Service Providers</a></li>
+                        <li><a href="#" data-section="how-it-works">How It Works</a></li>
+                        <li><a href="#" data-section="about">About</a></li>
+                        
+                        <!-- Auth buttons (visible when logged out) -->
+                        <div class="auth-buttons" id="authButtons">
+                            <a href="#" class="btn-auth btn-login" data-section="login">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                            <a href="#" class="btn-auth btn-signup" data-section="signup">
+                                <i class="fas fa-user-plus"></i> Sign Up
+                            </a>
+                        </div>
+                        
+                        <!-- User profile (visible when logged in) -->
+                        <div class="user-profile" id="userProfile" style="display: none;">
+                            <div class="user-avatar" id="userAvatar">JD</div>
+                            <div class="user-info">
+                                <div class="user-name" id="userName">John Doe</div>
+                                <div class="user-role" id="userRole">Driver</div>
+                            </div>
+                            <button class="logout-btn" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Roadside Assistance When You Need It Most</h1>
+                <p>Connect instantly with nearby mechanics, fuel delivery, and towing services using real-time GPS tracking. Get help fast and travel safely, anywhere, anytime.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary" id="requestHelpBtn">
+                        <i class="fas fa-road"></i> Request Help Now
+                    </a>
+                    <a href="#" class="btn btn-outline" id="registerProviderBtn">
+                        <i class="fas fa-tools"></i> Register as Provider
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="panels">
+                <!-- Login Panel -->
+                <div class="panel" id="login-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <h2>Login to Your Account</h2>
+                    </div>
+                    <div class="panel-body">
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="checkbox" id="remember-me">
+                                <label for="remember-me">Remember me</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                            
+                            <div class="form-switch">
+                                Don't have an account? <a href="#" data-section="signup">Sign up here</a>
+                            </div>
+                            
+                            <div class="form-switch">
+                                <a href="#" data-section="forgot-password">Forgot your password?</a>
+                            </div>
+                        </form>
+                        
+                        <div class="status-message status-success" id="login-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Login Successful!</h3>
+                            <p>Welcome back to RoadAssist. Redirecting to your dashboard...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sign Up Panel -->
+                <div class="panel" id="signup-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Create Your Account</h2>
+                    </div>
+                    <div class="panel-body">
+                        <form id="signup-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="signup-firstname">First Name</label>
+                                    <input type="text" id="signup-firstname" class="form-control" placeholder="Enter your first name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-lastname">Last Name</label>
+                                    <input type="text" id="signup-lastname" class="form-control" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-email">Email Address</label>
+                                <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-phone">Phone Number</label>
+                                <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <input type="password" id="signup-password" class="form-control" placeholder="Create a strong password" required>
+                                <small style="color: var(--text-light); margin-top: 0.5rem; display: block;">
+                                    Must be at least 8 characters with letters and numbers
+                                </small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-confirm-password">Confirm Password</label>
+                                <input type="password" id="signup-confirm-password" class="form-control" placeholder="Confirm your password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="user-type">Account Type</label>
+                                <select id="user-type" class="form-control" required>
+                                    <option value="">Select account type</option>
+                                    <option value="driver">Driver (Request help)</option>
+                                    <option value="provider">Service Provider (Offer help)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="checkbox" id="terms-agreement" required>
+                                <label for="terms-agreement">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                            
+                            <div class="form-switch">
+                                Already have an account? <a href="#" data-section="login">Login here</a>
+                            </div>
+                        </form>
+                        
+                        <div class="status-message status-success" id="signup-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Account Created Successfully!</h3>
+                            <p>Welcome to RoadAssist! Your account has been created. Redirecting to login...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Forgot Password Panel -->
+                <div class="panel" id="forgot-password-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-key"></i>
+                        <h2>Reset Your Password</h2>
+                    </div>
+                    <div class="panel-body">
+                        <form id="forgot-password-form">
+                            <div class="form-group">
+                                <label for="reset-email">Email Address</label>
+                                <input type="email" id="reset-email" class="form-control" placeholder="Enter your email address" required>
+                                <small style="color: var(--text-light); margin-top: 0.5rem; display: block;">
+                                    We'll send a password reset link to this email
+                                </small>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-paper-plane"></i> Send Reset Link
+                            </button>
+                            
+                            <div class="form-switch">
+                                <a href="#" data-section="login">Back to login</a>
+                            </div>
+                        </form>
+                        
+                        <div class="status-message status-success" id="reset-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Reset Link Sent!</h3>
+                            <p>Check your email for instructions to reset your password.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Request Help Panel -->
+                <div class="panel active" id="request-help-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-road"></i>
+                        <h2>Request Roadside Assistance</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="status-message status-info" id="location-status">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>Detecting Your Location</h3>
+                            <p>Please allow location access to find nearby service providers.</p>
+                        </div>
+                        
+                        <div class="location-display">
+                            <i class="fas fa-location-dot"></i>
+                            <div class="location-info">
+                                <h3>Your Current Location</h3>
+                                <p id="current-location">Detecting your location...</p>
+                                <button class="btn btn-primary" id="refresh-location">
+                                    <i class="fas fa-sync-alt"></i> Refresh Location
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <form id="help-request-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vehicle-type">Vehicle Type</label>
+                                <select id="vehicle-type" class="form-control" required>
+                                    <option value="">Select vehicle type</option>
+                                    <option value="car">Car</option>
+                                    <option value="motorcycle">Motorcycle</option>
+                                    <option value="suv">SUV</option>
+                                    <option value="truck">Truck</option>
+                                    <option value="van">Van</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Select Your Issue</label>
+                                <div class="issue-options">
+                                    <div class="issue-option" data-issue="breakdown">
+                                        <i class="fas fa-car-burst"></i>
+                                        <h4>Vehicle Breakdown</h4>
+                                        <p>Engine trouble, won't start</p>
+                                    </div>
+                                    <div class="issue-option" data-issue="fuel">
+                                        <i class="fas fa-gas-pump"></i>
+                                        <h4>Out of Fuel</h4>
+                                        <p>Need fuel delivery</p>
+                                    </div>
+                                    <div class="issue-option" data-issue="tire">
+                                        <i class="fas fa-tire-pressure-warning"></i>
+                                        <h4>Flat Tire</h4>
+                                        <p>Tire puncture or blowout</p>
+                                    </div>
+                                    <div class="issue-option" data-issue="battery">
+                                        <i class="fas fa-car-battery"></i>
+                                        <h4>Battery Failure</h4>
+                                        <p>Dead battery, need jumpstart</p>
+                                    </div>
+                                    <div class="issue-option" data-issue="towing">
+                                        <i class="fas fa-truck-tow"></i>
+                                        <h4>Towing Required</h4>
+                                        <p>Vehicle needs towing</p>
+                                    </div>
+                                    <div class="issue-option" data-issue="other">
+                                        <i class="fas fa-question-circle"></i>
+                                        <h4>Other Issue</h4>
+                                        <p>Other roadside problems</p>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selected-issue" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description">Additional Details</label>
+                                <textarea id="description" class="form-control" rows="4" placeholder="Provide any additional details about your situation, vehicle model, exact location details, etc."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-paper-plane"></i> Send Help Request
+                            </button>
+                        </form>
+                        
+                        <div class="status-message status-success" id="request-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Help Request Sent Successfully!</h3>
+                            <p>Nearby service providers have been notified. You will receive a call within 5-10 minutes.</p>
+                            <p><strong>Request ID:</strong> <span id="request-id">RA-2023-001</span></p>
+                            <p><strong>Estimated Response Time:</strong> 5-15 minutes</p>
+                            <button class="btn btn-secondary" id="new-request-btn" style="margin-top: 1rem;">
+                                <i class="fas fa-plus"></i> New Request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Register Provider Panel -->
+                <div class="panel" id="register-provider-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-tools"></i>
+                        <h2>Register as Service Provider</h2>
+                    </div>
+                    <div class="panel-body">
+                        <form id="provider-registration-form">
+                            <div class="form-group">
+                                <label for="business-name">Business Name</label>
+                                <input type="text" id="business-name" class="form-control" placeholder="Enter your business name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="provider-phone">Phone Number</label>
+                                <input type="tel" id="provider-phone" class="form-control" placeholder="Enter business phone number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service-type">Service Type</label>
+                                <select id="service-type" class="form-control" required>
+                                    <option value="">Select service type</option>
+                                    <option value="mechanic">Mechanic</option>
+                                    <option value="fuel">Fuel Delivery</option>
+                                    <option value="towing">Towing Service</option>
+                                    <option value="battery">Battery Replacement</option>
+                                    <option value="tire">Tire Replacement</option>
+                                    <option value="lockout">Lockout Service</option>
+                                    <option value="multiservice">Multi-Service</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="provider-location">Business Location</label>
+                                <input type="text" id="provider-location" class="form-control" placeholder="Enter your business address" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service-area">Service Area Radius</label>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <input type="range" id="service-area" class="form-control" min="5" max="50" value="20" style="flex: 1;">
+                                    <span id="service-area-value" style="font-weight: 600; min-width: 60px;">20 km</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <span>5 km</span>
+                                    <span>50 km</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience">Years of Experience</label>
+                                <select id="experience" class="form-control">
+                                    <option value="">Select experience</option>
+                                    <option value="1-3">1-3 years</option>
+                                    <option value="3-5">3-5 years</option>
+                                    <option value="5-10">5-10 years</option>
+                                    <option value="10+">10+ years</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-user-plus"></i> Register as Service Provider
+                            </button>
+                        </form>
+                        
+                        <div class="status-message status-success" id="registration-success">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Registration Successful!</h3>
+                            <p>Your business has been registered. You will now receive real-time requests from users in your service area.</p>
+                            <p>Our team will contact you within 24 hours to verify your details and activate your account.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- How It Works Panel -->
+                <div class="panel" id="how-it-works-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h2>How RoadAssist Works</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="section-title">
+                            <h2>Get Help in 3 Simple Steps</h2>
+                            <p>Our platform makes it easy to get roadside assistance when you need it most</p>
+                        </div>
+                        
+                        <div class="how-it-works">
+                            <div class="step">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>1. Share Your Location</h3>
+                                <p>Allow GPS access or enter your location manually. Our system will detect your exact position to find the nearest service providers.</p>
+                            </div>
+                            <div class="step">
+                                <i class="fas fa-wrench"></i>
+                                <h3>2. Select Your Issue</h3>
+                                <p>Choose from common vehicle problems like breakdown, flat tire, fuel shortage, or battery failure. Add any additional details.</p>
+                            </div>
+                            <div class="step">
+                                <i class="fas fa-bell"></i>
+                                <h3>3. Get Instant Help</h3>
+                                <p>Nearby service providers receive your request in real-time. You'll get assistance within minutes, not hours.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 3rem;">
+                            <h3 style="margin-bottom: 1rem;">Available 24/7, Anywhere</h3>
+                            <p style="color: var(--text-light); max-width: 800px; margin: 0 auto 2rem;">Our network of service providers covers urban and rural areas, ensuring you can get help whenever and wherever you need it.</p>
+                            <a href="#" class="btn btn-primary" id="get-started-btn">
+                                <i class="fas fa-play-circle"></i> Get Started Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About Panel -->
+                <div class="panel" id="about-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-flag"></i>
+                        <h2>About RoadAssist</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="section-title">
+                            <h2>Our Mission</h2>
+                            <p>To provide stranded travelers with quick access to nearby roadside assistance services, reducing stress and improving travel safety through real-time connections with local service providers.</p>
+                        </div>
+                        
+                        <div style="background-color: rgba(37, 99, 235, 0.05); border-radius: var(--radius); padding: 2rem; margin: 2rem 0;">
+                            <h3 style="margin-bottom: 1rem;">Why Choose RoadAssist?</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                                <div>
+                                    <h4><i class="fas fa-bolt" style="color: var(--accent-orange); margin-right: 0.5rem;"></i> Fast Response</h4>
+                                    <p>Average response time under 15 minutes thanks to our real-time notification system.</p>
+                                </div>
+                                <div>
+                                    <h4><i class="fas fa-shield-alt" style="color: var(--accent-green); margin-right: 0.5rem;"></i> Verified Providers</h4>
+                                    <p>All service providers are verified, rated, and reviewed by our users.</p>
+                                </div>
+                                <div>
+                                    <h4><i class="fas fa-map-marked-alt" style="color: var(--accent-red); margin-right: 0.5rem;"></i> GPS Tracking</h4>
+                                    <p>Real-time location tracking ensures help arrives at your exact location.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-bottom: 1.5rem;">Nearby Service Providers</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--text-light);">Here are some sample service providers in your area:</p>
+                        
+                        <div class="providers-list" id="sample-providers">
+                            <!-- Sample providers will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RoadAssist</h3>
+                    <p>Your reliable partner for roadside assistance. Connecting travelers with service providers in real-time for a safer journey.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> Emergency Helpline: 1-800-ROAD-HELP</p>
+                    <p><i class="fas fa-envelope"></i> support@roadassist.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Safety Street, Help City, HC 12345</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#" data-section="request-help">Request Help</a>
+                    <a href="#" data-section="register-provider">Register as Provider</a>
+                    <a href="#" data-section="how-it-works">How It Works</a>
+                    <a href="#" data-section="about">About Us</a>
+                    <a href="#" data-section="login">Login</a>
+                    <a href="#" data-section="signup">Sign Up</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Available 24/7</h3>
+                    <p>Our platform operates round the clock to ensure you get help whenever you need it, wherever you are.</p>
+                    <p>Average response time: <strong>12 minutes</strong></p>
+                    <p>Service coverage: <strong>300+ cities</strong></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 RoadAssist. All rights reserved. | This is a demonstration platform for educational purposes.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Disclaimer: This is a frontend demonstration. In a real implementation, this would connect to GPS APIs and a backend system.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('nav a');
+        const panels = document.querySelectorAll('.panel');
+        const navMenu = document.getElementById('navMenu');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const requestHelpBtn = document.getElementById('requestHelpBtn');
+        const registerProviderBtn = document.getElementById('registerProviderBtn');
+        const getStartedBtn = document.getElementById('get-started-btn');
+        const issueOptions = document.querySelectorAll('.issue-option');
+        const selectedIssueInput = document.getElementById('selected-issue');
+        const helpRequestForm = document.getElementById('help-request-form');
+        const requestSuccess = document.getElementById('request-success');
+        const newRequestBtn = document.getElementById('new-request-btn');
+        const providerRegistrationForm = document.getElementById('provider-registration-form');
+        const registrationSuccess = document.getElementById('registration-success');
+        const serviceAreaSlider = document.getElementById('service-area');
+        const serviceAreaValue = document.getElementById('service-area-value');
+        const refreshLocationBtn = document.getElementById('refresh-location');
+        const currentLocationElement = document.getElementById('current-location');
+        const locationStatus = document.getElementById('location-status');
+        const sampleProvidersContainer = document.getElementById('sample-providers');
+        
+        // Auth elements
+        const authButtons = document.getElementById('authButtons');
+        const userProfile = document.getElementById('userProfile');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        const userRole = document.getElementById('userRole');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Auth forms
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const forgotPasswordForm = document.getElementById('forgot-password-form');
+        const loginSuccess = document.getElementById('login-success');
+        const signupSuccess = document.getElementById('signup-success');
+        const resetSuccess = document.getElementById('reset-success');
+
+        // Sample service providers data
+        const sampleProviders = [
+            { 
+                name: "QuickFix Mechanics", 
+                type: "mechanic", 
+                rating: 4.5, 
+                distance: "2.3 km", 
+                phone: "+1 (555) 123-4567",
+                description: "24/7 emergency roadside assistance",
+                availability: "Available Now"
+            },
+            { 
+                name: "24/7 Fuel Delivery", 
+                type: "fuel", 
+                rating: 4.2, 
+                distance: "4.1 km", 
+                phone: "+1 (555) 234-5678",
+                description: "Gas and diesel delivery within 15 minutes",
+                availability: "Available Now"
+            },
+            { 
+                name: "City Tow Services", 
+                type: "towing", 
+                rating: 4.7, 
+                distance: "5.2 km", 
+                phone: "+1 (555) 345-6789",
+                description: "Light and heavy duty towing",
+                availability: "Available Now"
+            },
+            { 
+                name: "Battery Express", 
+                type: "battery", 
+                rating: 4.0, 
+                distance: "3.7 km", 
+                phone: "+1 (555) 456-7890",
+                description: "Jumpstart and battery replacement",
+                availability: "Available Now"
+            },
+            { 
+                name: "Tire Masters", 
+                type: "tire", 
+                rating: 4.4, 
+                distance: "6.5 km", 
+                phone: "+1 (555) 567-8901",
+                description: "Tire repair and replacement",
+                availability: "Available Now"
+            },
+            { 
+                name: "Highway Helpers", 
+                type: "mechanic", 
+                rating: 4.8, 
+                distance: "8.1 km", 
+                phone: "+1 (555) 678-9012",
+                description: "Comprehensive roadside assistance",
+                availability: "Available Now"
+            }
+        ];
+
+        // Sample locations for simulation
+        const sampleLocations = [
+            "Highway 101, near Exit 45, San Francisco, CA",
+            "Interstate 5, South of Seattle, WA",
+            "Route 66, near Albuquerque, NM",
+            "Florida Turnpike, Mile Marker 238, FL",
+            "Pacific Coast Highway, Malibu, CA",
+            "I-90, near Chicago, IL",
+            "I-10, Phoenix, AZ",
+            "I-95, Richmond, VA"
+        ];
+
+        // Current user state
+        let currentUser = null;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in from localStorage
+            checkLoginStatus();
+            
+            // Load sample providers in the about section
+            loadSampleProviders();
+            
+            // Simulate GPS location detection
+            simulateLocationDetection();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Show initial location status
+            locationStatus.classList.add('active');
+        });
+
+        function checkLoginStatus() {
+            const storedUser = localStorage.getItem('roadAssistUser');
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+                updateAuthUI(true);
+            } else {
+                updateAuthUI(false);
+            }
+        }
+
+        function updateAuthUI(isLoggedIn) {
+            if (isLoggedIn && currentUser) {
+                // Show user profile, hide auth buttons
+                authButtons.style.display = 'none';
+                userProfile.style.display = 'flex';
+                
+                // Update user info
+                const firstName = currentUser.firstName || 'John';
+                const lastName = currentUser.lastName || 'Doe';
+                userName.textContent = `${firstName} ${lastName}`;
+                userRole.textContent = currentUser.userType === 'provider' ? 'Service Provider' : 'Driver';
+                
+                // Update avatar with initials
+                const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+                userAvatar.textContent = initials;
+                
+                // Auto-fill forms with user data
+                if (document.getElementById('name')) {
+                    document.getElementById('name').value = `${firstName} ${lastName}`;
+                }
+                if (document.getElementById('phone') && currentUser.phone) {
+                    document.getElementById('phone').value = currentUser.phone;
+                }
+                
+            } else {
+                // Show auth buttons, hide user profile
+                authButtons.style.display = 'flex';
+                userProfile.style.display = 'none';
+            }
+        }
+
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                        mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                    }
+                    
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding panel
+                    const section = this.getAttribute('data-section');
+                    showPanel(section);
+                });
+            });
+            
+            // CTA buttons
+            requestHelpBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                updateNavigation('request-help');
+                showPanel('request-help');
+            });
+            
+            registerProviderBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                updateNavigation('register-provider');
+                showPanel('register-provider');
+            });
+            
+            getStartedBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                updateNavigation('request-help');
+                showPanel('request-help');
+            });
+            
+            // Issue selection
+            issueOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    issueOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedIssueInput.value = this.getAttribute('data-issue');
+                });
+            });
+            
+            // Help request form submission
+            helpRequestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Check if user is logged in
+                if (!currentUser) {
+                    alert('Please login or sign up to request help');
+                    updateNavigation('login');
+                    showPanel('login');
+                    return;
+                }
+                
+                // Simple validation
+                if (!selectedIssueInput.value) {
+                    alert('Please select your issue type');
+                    return;
+                }
+                
+                const vehicleType = document.getElementById('vehicle-type').value;
+                if (!vehicleType) {
+                    alert('Please select your vehicle type');
+                    return;
+                }
+                
+                // Get location (use dummy for now, in real app use geolocation)
+                const latitude = 40.7128; // New York dummy
+                const longitude = -74.0060;
+                const address = "New York, NY"; // dummy
+                
+                // Make API call
+                fetch('backend/index.php/help-request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUser.id,
+                        issue_type: selectedIssueInput.value,
+                        latitude: latitude,
+                        longitude: longitude,
+                        address: address,
+                        vehicle_type: vehicleType,
+                        description: '' // optional
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message with real request code
+                        document.getElementById('request-id').textContent = data.request_code;
+                        
+                        helpRequestForm.reset();
+                        issueOptions.forEach(opt => opt.classList.remove('selected'));
+                        requestSuccess.classList.add('active');
+                        
+                        // Scroll to success message
+                        requestSuccess.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        alert('Failed to create help request: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to create help request. Please try again.');
+                });
+            });
+            
+            // New request button
+            newRequestBtn.addEventListener('click', function() {
+                requestSuccess.classList.remove('active');
+                helpRequestForm.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Provider registration form submission
+            providerRegistrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Check if user is logged in
+                if (!currentUser) {
+                    alert('Please login or sign up to register as a provider');
+                    updateNavigation('login');
+                    showPanel('login');
+                    return;
+                }
+                
+                // Show success message
+                providerRegistrationForm.reset();
+                serviceAreaSlider.value = 20;
+                serviceAreaValue.textContent = '20 km';
+                registrationSuccess.classList.add('active');
+                
+                // Scroll to success message
+                registrationSuccess.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Service area slider
+            serviceAreaSlider.addEventListener('input', function() {
+                serviceAreaValue.textContent = this.value + ' km';
+            });
+            
+            // Refresh location button
+            refreshLocationBtn.addEventListener('click', simulateLocationDetection);
+            
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simple validation
+                if (!email || !password) {
+                    alert('Please enter both email and password');
+                    return;
+                }
+                
+                // Simulate login (in a real app, this would be an API call)
+                simulateLogin(email, password);
+            });
+            
+            // Signup form submission
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const firstName = document.getElementById('signup-firstname').value;
+                const lastName = document.getElementById('signup-lastname').value;
+                const email = document.getElementById('signup-email').value;
+                const phone = document.getElementById('signup-phone').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+                const userType = document.getElementById('user-type').value;
+                
+                // Validation
+                if (!firstName || !lastName || !email || !phone || !password || !confirmPassword || !userType) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    alert('Password must be at least 8 characters long');
+                    return;
+                }
+                
+                // Simulate signup (in a real app, this would be an API call)
+                simulateSignup(firstName, lastName, email, phone, password, userType);
+            });
+            
+            // Forgot password form submission
+            forgotPasswordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('reset-email').value;
+                
+                if (!email) {
+                    alert('Please enter your email address');
+                    return;
+                }
+                
+                // Show success message
+                forgotPasswordForm.reset();
+                resetSuccess.classList.add('active');
+                
+                // Hide after 5 seconds and redirect to login
+                setTimeout(() => {
+                    resetSuccess.classList.remove('active');
+                    updateNavigation('login');
+                    showPanel('login');
+                }, 5000);
+            });
+            
+            // Logout button
+            logoutBtn.addEventListener('click', function() {
+                logout();
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('nav') && !e.target.closest('#mobileMenuBtn')) {
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                        mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                    }
+                }
+            });
+        }
+
+        function simulateLogin(email, password) {
+            // Make API call to backend
+            fetch('backend/index.php/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Set current user
+                    const nameParts = data.user.name.split(' ');
+                    currentUser = {
+                        id: data.user.id,
+                        firstName: nameParts[0],
+                        lastName: nameParts.slice(1).join(' '),
+                        email: data.user.email,
+                        phone: "+1 (555) 123-4567", // Not returned, placeholder
+                        userType: data.user.role === 'provider' ? 'provider' : 'driver',
+                        token: data.token,
+                        joinedDate: new Date().toISOString()
+                    };
+                    
+                    // Save to localStorage
+                    localStorage.setItem('roadAssistUser', JSON.stringify(currentUser));
+                    
+                    // Show success message
+                    loginForm.reset();
+                    loginSuccess.classList.add('active');
+                    
+                    // Update UI and redirect after 2 seconds
+                    setTimeout(() => {
+                        loginSuccess.classList.remove('active');
+                        updateAuthUI(true);
+                        updateNavigation('request-help');
+                        showPanel('request-help');
+                    }, 2000);
+                } else {
+                    alert('Login failed: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Login failed. Please try again.');
+            });
+        }
+
+        function simulateSignup(firstName, lastName, email, phone, password, userType) {
+            // Make API call to backend
+            fetch('backend/index.php/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: firstName + ' ' + lastName,
+                    email: email,
+                    phone: phone,
+                    password: password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Set current user
+                    currentUser = {
+                        id: data.user_id,
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phone: phone,
+                        userType: userType,
+                        joinedDate: new Date().toISOString()
+                    };
+                    
+                    // Save to localStorage
+                    localStorage.setItem('roadAssistUser', JSON.stringify(currentUser));
+                    
+                    // Show success message
+                    signupForm.reset();
+                    signupSuccess.classList.add('active');
+                    
+                    // Update UI and redirect after 3 seconds
+                    setTimeout(() => {
+                        signupSuccess.classList.remove('active');
+                        updateAuthUI(true);
+                        updateNavigation('request-help');
+                        showPanel('request-help');
+                    }, 3000);
+                } else {
+                    alert('Registration failed: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Registration failed. Please try again.');
+            });
+        }
+
+        function logout() {
+            // Clear user data
+            currentUser = null;
+            localStorage.removeItem('roadAssistUser');
+            
+            // Update UI
+            updateAuthUI(false);
+            
+            // Redirect to home
+            updateNavigation('request-help');
+            showPanel('request-help');
+            
+            // Show logout confirmation
+            alert('You have been logged out successfully.');
+        }
+
+        function updateNavigation(section) {
+            // Update active nav link
+            navLinks.forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`nav a[data-section="${section}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        function showPanel(section) {
+            // Hide all panels
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            // Show selected panel
+            const panel = document.getElementById(`${section}-panel`);
+            if (panel) {
+                panel.classList.add('active');
+                
+                // If showing about panel, load sample providers
+                if (section === 'about') {
+                    loadSampleProviders();
+                }
+                
+                // Scroll to top of panel
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function loadSampleProviders() {
+            sampleProvidersContainer.innerHTML = '';
+            
+            sampleProviders.forEach(provider => {
+                // Get icon based on service type
+                let icon = 'fa-wrench'; // default
+                if (provider.type === 'fuel') icon = 'fa-gas-pump';
+                if (provider.type === 'towing') icon = 'fa-truck-tow';
+                if (provider.type === 'battery') icon = 'fa-car-battery';
+                if (provider.type === 'tire') icon = 'fa-tire-pressure-warning';
+                
+                // Create provider card
+                const card = document.createElement('div');
+                card.className = 'provider-card';
+                card.innerHTML = `
+                    <div class="provider-header">
+                        <i class="fas ${icon}"></i>
+                        <h3>${provider.name}</h3>
+                    </div>
+                    <div class="provider-body">
+                        <div class="provider-rating">
+                            ${generateStarRating(provider.rating)}
+                            <span>${provider.rating}/5</span>
+                        </div>
+                        <p><strong>Service:</strong> ${getServiceTypeName(provider.type)}</p>
+                        <p><strong>Phone:</strong> ${provider.phone}</p>
+                        <p><strong>Status:</strong> <span style="color: var(--accent-green);">${provider.availability}</span></p>
+                        <p>${provider.description}</p>
+                        <div class="provider-distance">
+                            <i class="fas fa-location-dot"></i> ${provider.distance} away
+                        </div>
+                    </div>
+                `;
+                
+                sampleProvidersContainer.appendChild(card);
+            });
+        }
+
+        function generateStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        function getServiceTypeName(type) {
+            const typeNames = {
+                'mechanic': 'Mechanic',
+                'fuel': 'Fuel Delivery',
+                'towing': 'Towing Service',
+                'battery': 'Battery Replacement',
+                'tire': 'Tire Replacement',
+                'lockout': 'Lockout Service',
+                'multiservice': 'Multi-Service'
+            };
+            
+            return typeNames[type] || 'Roadside Assistance';
+        }
+
+        function simulateLocationDetection() {
+            // Show detecting status
+            currentLocationElement.textContent = "Detecting your location...";
+            locationStatus.querySelector('h3').textContent = "Detecting Your Location";
+            locationStatus.querySelector('p').textContent = "Please allow location access to find nearby service providers.";
+            locationStatus.classList.add('active');
+            
+            // Simulate GPS detection with a delay
+            setTimeout(() => {
+                // Pick a random location
+                const randomLocation = sampleLocations[Math.floor(Math.random() * sampleLocations.length)];
+                
+                // Update location display
+                currentLocationElement.textContent = randomLocation;
+                locationStatus.querySelector('h3').textContent = "Location Detected!";
+                locationStatus.querySelector('p').textContent = "Your location has been detected successfully. Nearby service providers are now being shown.";
+                
+                // Change status to success after a moment
+                setTimeout(() => {
+                    locationStatus.classList.remove('active');
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
